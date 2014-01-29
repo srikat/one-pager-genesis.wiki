@@ -11,3 +11,7 @@ In functions.php replace
 with
 
     $image = '<div class="portfolio-image"><a rel="bookmark" href="' . apply_filters( 'the_permalink', get_permalink() ) . '">' . genesis_get_image( array('format' => 'html', 'size' => 'portfolio') ) . '</a></div> ';
+
+### I want to use inner pages as well. But the nav menu links do not work. Can I use a different menu on inner pages?
+
+Yes. Follow [http://sridharkatakam.com/replace-header-right-widget-area-conditionally-genesis/](http://sridharkatakam.com/replace-header-right-widget-area-conditionally-genesis/).
