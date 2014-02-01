@@ -15,3 +15,15 @@ with
 ### I want to use inner pages as well. But the nav menu links do not work. Can I use a different menu on inner pages?
 
 Yes. Follow [http://sridharkatakam.com/replace-header-right-widget-area-conditionally-genesis/](http://sridharkatakam.com/replace-header-right-widget-area-conditionally-genesis/).
+
+### How can I display excerpts below Portfolio images?
+
+In front-page.php, change
+
+    <?php echo do_shortcode('[display-posts post_type="portfolio" image_size="portfolio" posts_per_page="6" wrapper="div"]'); ?>
+
+to
+
+    <?php echo do_shortcode('[display-posts post_type="portfolio" image_size="portfolio" posts_per_page="6" wrapper="div" include_excerpt="true"]'); ?>
+
+Source: https://github.com/billerickson/display-posts-shortcode/wiki
