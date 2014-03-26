@@ -27,3 +27,29 @@ to
     <?php echo do_shortcode('[display-posts post_type="portfolio" image_size="portfolio" posts_per_page="6" wrapper="div" include_excerpt="true"]'); ?>
 
 Source: https://github.com/billerickson/display-posts-shortcode/wiki
+
+### How to make the Welcome section fill the screen?
+
+![Full view welcome section](http://i.imgur.com/YQAg03r.jpg)
+
+Create a file named home.js in /js having:
+
+    jQuery(function( $ ){
+
+	$('#welcome') .css({'height': (($(window).height()))+'px'});
+	$(window).resize(function(){
+		$('#welcome') .css({'height': (($(window).height()))+'px'});
+	});
+
+    });
+
+Then add this in front-page.php:
+
+    //* Enqueue Scripts
+	add_action( 'wp_enqueue_scripts', 'enqueue_custom_scripts' );
+	function enqueue_custom_scripts() {
+
+		// for setting the height of Welcome section equal to that of viewport
+		wp_enqueue_script( 'home', get_bloginfo( 'stylesheet_directory' ) . '/js/home.js', array( 'jquery' ), '1.0.0', true );
+
+	}
