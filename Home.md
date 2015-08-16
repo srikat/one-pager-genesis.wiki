@@ -53,3 +53,60 @@ Then add this in front-page.php:
 		wp_enqueue_script( 'home', get_bloginfo( 'stylesheet_directory' ) . '/js/home.js', array( 'jquery' ), '1.0.0', true );
 
 	}
+
+### How to replace Portfolio section on the front page with Blog?
+
+Screenshots:
+
+![](http://d.pr/i/12u7I+)
+
+![](http://d.pr/i/18rLf+)
+
+1) In front-page.php, replace
+
+```
+<!-- Portfolio section -->
+<section id="portfolio" class="parallax">
+	<article class="wrap">
+		<h2>Our Portfolio</h2>
+		<?php echo do_shortcode('[display-posts post_type="portfolio" image_size="portfolio" posts_per_page="6" wrapper="div"]'); ?>
+	</article>
+</section>
+```
+
+with
+
+```
+<!-- Blog section -->
+<section id="blog" class="parallax">
+	<article class="wrap">
+		<h2>From Our Blog</h2>
+		<?php echo do_shortcode( '[display-posts post_type="post" image_size="portfolio" posts_per_page="6" wrapper="div"]' ); ?>
+	</article>
+	<a href="/blog" class="more-link">More blog posts &raquo;</a>
+</section>
+```
+
+2) In style.css,
+
+a) replace all occurrences of `#portfolio` with `#blog`.
+
+b) add
+
+```
+#blog .wrap {
+	padding-bottom: 0;
+}
+
+#blog a.image {
+	display: block;
+}
+
+a.more-link {
+	text-align: right;
+}
+```
+
+3) In functions.php delete or comment out
+
+`add_filter( 'display_posts_shortcode_output', 'one_pager_display_posts_shortcode_output', 10, 9 );`
